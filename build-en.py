@@ -18,6 +18,6 @@ one(r'<meta name="description" content="[^"]*">', f'<meta name="description" con
 one(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{T}">')
 one(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{D}">')
 one(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{U}en">')
-one(r'<meta property="og:image" content="[^"]*">', f'<meta property="og:image" content="{U}og-en.jpg">')
+one(r'<meta property="og:image" content="[^"]*">', f'<meta property="og:image" content="{U}og-en.jpg?v=2">')
 one(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{U}en">')
 open("en.html", "w", encoding="utf-8").write(s)
