@@ -167,7 +167,7 @@ aside p{color:var(--muted);margin-bottom:28px}
 [hidden]{display:none!important}
 .screen{display:grid;background:#000}
 .screen iframe{width:100%;aspect-ratio:16/9;border:0}
-dialog.wide{width:min(1080px,94vw);max-width:none}
+dialog.wide{width:min(1080px,94vw,max(460px,(94svh - 285px)*16/9));max-width:none}
 .wide .box{grid-template-columns:1fr}
 .wide .info{padding:26px 32px}
 dialog{margin:auto;border:1px solid rgba(185,214,237,.22);border-radius:20px;padding:0;color:var(--white);background:var(--night);max-width:min(860px,94vw);max-height:94svh;overflow:auto}
@@ -218,4 +218,12 @@ dialog::backdrop{background:rgba(3,6,10,.86)}
   .stack{width:32vw;top:49%}
   .hero{column-gap:12%}
   .lead{max-width:36ch}
+}
+@media (min-width:761px) and (max-width:1100px) and (min-aspect-ratio:1/1){
+  .stack{width:min(13.5vw,28svh);top:62%}
+  .role,[dir=ltr] .role{font-size:19px;max-width:10em}
+  .lead{max-width:23vw;font-size:15px}
+  .facts{gap:14px}
+  .facts li{flex-direction:column;align-items:flex-start;gap:4px;font-size:15px}
+  .facts b{font-size:30px}
 }

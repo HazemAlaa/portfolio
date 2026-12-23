@@ -78,7 +78,7 @@ $('#next').onclick=()=>openWork((at+1)%shown.length);
 $('#close').onclick=()=>dlg.close();
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 function clear(){pv.pause();pv.removeAttribute('src');pv.load();$('.screen').replaceChildren(pv)}
-dlg.addEventListener('close',clear);
+dlg.addEventListener('close',()=>{if(!dlg.open)clear()});
 
 /* WhatsApp opens on click; the number is not printed on the page */
 $$('.wa').forEach(b=>b.onclick=()=>window.open('https://wa.me/'+[...atob('OTU5NDg2MjEwMTAy')].reverse().join(''),'_blank','noopener'));
