@@ -35,7 +35,7 @@ function setLang(l){
   document.title=t('حازم علاء الدين | مونتير وموشن جرافيك','Hazem Alaa Eldin | Video editor and motion designer');
   $('.nav').setAttribute('aria-label',t('القائمة الرئيسية','Main menu'));$('#filters').setAttribute('aria-label',t('تصفية الأعمال','Filter work'));
   countries();filters();grid();jobs();
-  try{localStorage.setItem('lang',l)}catch{}
+  
 }
 
 /* tiles: blue at rest, real color while active */
@@ -85,6 +85,6 @@ $$('.wa').forEach(b=>b.onclick=()=>window.open('https://wa.me/'+[...atob('OTU5ND
 
 /* hero loops run only while visible */
 if(!calm)new IntersectionObserver(([e])=>$$('#stack video').forEach(v=>e.isIntersecting?v.play().catch(()=>{}):v.pause())).observe($('#stack'));
-$('#lang').onclick=()=>setLang(lang==='ar'?'en':'ar');
+$('#lang').onclick=()=>{setLang(lang==='ar'?'en':'ar');try{localStorage.setItem('lang',lang)}catch{}};
 let saved;try{saved=localStorage.getItem('lang')}catch{}
-setLang(saved==='en'?'en':'ar');
+setLang(document.documentElement.dataset.start||(saved==='en'?'en':'ar')); // en.html always starts in English
